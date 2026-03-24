@@ -1,13 +1,26 @@
-import { useState } from "react";
+import { createContext, useState } from "react";
 import "./App.css";
-import Card from "./components/Card";
+import ChildA from "./components/ChildA";
+
+// create context
+export const UserContext = createContext();
+export const ThemeContext = createContext();
 
 function App() {
-  const [name, setName] = useState(" ");
+  const [user, setUser] = useState({ name: "Shivansh" });
+  const [theme, setTheme] = useState("light");
   return (
     <>
-      <Card name={name} setName={setName} />
-      <p>Name ki value inside Parent component : {name}</p>
+      <UserContext.Provider value={user}>
+        <ThemeContext.Provider value={{ theme, setTheme }}>
+          <div
+            id="container"
+            style={{ backgroundColor: theme === "light" ? "red" : "black" }}
+          >
+            <ChildA />
+          </div>
+        </ThemeContext.Provider>
+      </UserContext.Provider>
     </>
   );
 }
